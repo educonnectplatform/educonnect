@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect — About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       EDUCONNECT DESIGN SYSTEM TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --color-primary: #3B82F6;
+      --color-primary-hover: #2563EB;
+      --color-navy: #1E3A5F;
+      --color-text-dark: #1E293B;
+      --color-text-body: #475569;
+      --color-text-muted: #64748B;
+      --color-bg-page: #FFFFFF;
+      --color-bg-subtle: #F8FAFC;
+      --color-bg-feature: #E6EEF8;
+      --color-light-blue: #DCEBFA;
+      --color-border: #E2E8F0;
+      --radius-btn: 6px;
+      --radius-card: 12px;
+      --container-max: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--color-bg-page);
+      color: var(--color-text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    a,
+    a:visited,
+    a:hover,
+    a:focus {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       1. HEADER & DESKTOP NAVIGATION BAR (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .navbar {
+      background-color: var(--color-bg-page);
+      border-bottom: 1.5px solid var(--color-primary);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+      position: relative;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--color-navy);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-navy);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-link.active {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-subtle);
+      border: 1.5px solid var(--color-navy);
+      border-radius: var(--radius-btn);
+      color: var(--color-navy);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      z-index: 45;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-menu-btn:hover,
+    .mobile-menu-btn:focus-visible {
+      background-color: var(--color-light-blue);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      outline: none;
+    }
+
+    /* =====================================================================
+       2. ABOUT US HERO & PLATFORM OVERVIEW
+       ===================================================================== */
+    .about-hero {
+      padding: 48px 0 40px;
+      background-color: var(--color-bg-page);
+    }
+
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    .lead-text {
+      font-size: 0.96rem;
+      color: var(--color-text-body);
+      margin-bottom: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 24px;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: var(--color-navy);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 24px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--color-navy);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-light-blue);
+    }
+
+    .about-visual-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-bg-subtle);
+      box-shadow: 0 10px 26px rgba(30, 58, 95, 0.08);
+    }
+
+    .about-visual-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* =====================================================================
+       3. MISSION & VISION CARDS
+       ===================================================================== */
+    .mission-vision-section {
+      padding: 20px 0 44px;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .mv-card {
+      background-color: var(--color-bg-feature);
+      border: 1px solid #C9DCF4;
+      border-radius: var(--radius-card);
+      padding: 28px 26px;
+    }
+
+    .mv-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mv-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .mv-text {
+      font-size: 0.9rem;
+      color: var(--color-text-body);
+      line-height: 1.65;
+    }
+
+    /* =====================================================================
+       4. STUDENT BENEFITS & PURPOSE SECTION
+       ===================================================================== */
+    .benefits-section {
+      padding: 16px 0 64px;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 24px 22px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .benefit-card:hover {
+      box-shadow: 0 8px 20px rgba(30, 58, 95, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .benefit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+      margin-bottom: 14px;
+    }
+
+    .benefit-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .benefit-desc {
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       5. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 40px 24px 30px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: #E2E8F0;
+      margin-bottom: 22px;
+    }
+
+    .footer-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      max-width: var(--container-max);
+      margin: 0 auto 24px;
+    }
+
+    .footer-columns {
+      display: flex;
+      justify-content: center;
+      gap: 72px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .footer-col-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.8125rem;
+      color: #E2E8F0;
+      line-height: 1.9;
+    }
+
+    .footer-list a {
+      color: #E2E8F0;
+    }
+
+    .footer-list a:hover {
+      text-decoration: underline;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: #CBD5E1;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-page);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1.5px solid var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 24px 18px;
+        gap: 4px;
+        z-index: 50;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 4px;
+        border-bottom: 1px solid #F1F5F9;
+      }
+
+      .nav-links .nav-link:last-child {
+        border-bottom: none;
+      }
+
+      .about-hero-grid,
+      .mv-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       6. EDUCONNECT LEARNING ASSISTANT (SIMULATED CHATBOT WIDGET)
+       ===================================================================== */
+    .edu-chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 10px 26px rgba(30, 58, 95, 0.24);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .edu-chat-launcher:hover {
+      background-color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .edu-chat-window {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 60;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      height: 500px;
+      max-height: calc(100vh - 110px);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .edu-chat-window.is-open {
+      display: flex;
+    }
+
+    .edu-chat-header {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    .edu-chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .edu-chat-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .edu-chat-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .edu-chat-status {
+      font-size: 0.72rem;
+      color: var(--color-light-blue);
+    }
+
+    .edu-chat-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .edu-chat-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .edu-chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      background-color: var(--color-bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.825rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .edu-msg--bot {
+      align-self: flex-start;
+      background-color: #FFFFFF;
+      color: var(--color-text-dark);
+      border: 1px solid var(--color-border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .edu-msg--bot a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .edu-msg--user {
+      align-self: flex-end;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .edu-chat-suggestions {
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .edu-chip {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edu-chip:hover {
+      border-color: var(--color-primary);
+      background-color: #C8E0F8;
+    }
+
+    .edu-chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .edu-chat-input {
+      flex: 1;
+      height: 38px;
+      padding: 8px 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--color-text-dark);
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .edu-chat-input:focus {
+      border-color: var(--color-primary);
+      background-color: #FFFFFF;
+    }
+
+    .edu-chat-send {
+      height: 38px;
+      padding: 0 14px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .edu-chat-send:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    @media (max-width: 480px) {
+      .edu-chat-launcher {
+        right: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+        font-size: 0.8125rem;
+      }
+
+      .edu-chat-window {
+        right: 16px;
+        bottom: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION BAR (ABOUT US ACTIVE)
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="EduConnect Home">
+        <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+          <path d="M18 2L4 8.5L18 15L32 8.5L18 2Z" fill="#1E3A5F" />
+          <path d="M10 11.5V15.5C10 17.5 13.6 19 18 19C22.4 19 26 17.5 26 15.5V11.5L18 15.2L10 11.5Z" fill="#3B82F6" />
+          <path d="M30 9.5V16" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M5 20.5C9.5 19.2 14.5 20.2 18 22.8C21.5 20.2 26.5 19.2 31 20.5V26.5C26.5 25.2 21.5 26.2 18 28.5C14.5 26.2 9.5 25.2 5 26.5V20.5Z" fill="#3B82F6" />
+          <path d="M7 21.8C10.5 20.9 14.5 21.7 18 24C21.5 21.7 25.5 20.9 29 21.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">EduConnect</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <svg id="hamburgerIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg id="hamburgerIconClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display: none;">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="my-progress.html" class="nav-link">My Progress</a>
+        <a href="about.html" class="nav-link active" aria-current="page">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         2. ABOUT EDUCONNECT OVERVIEW
+         ===================================================================== -->
+    <section class="about-hero" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-hero-grid">
+          <div>
+            <span class="eyebrow-pill">About EduConnect</span>
+            <h1 id="aboutHeading" class="page-title">Empowering Students to Learn Without Limits</h1>
+            <p class="lead-text">
+              <strong>EduConnect</strong> is an accessible, beginner-friendly online learning platform designed to help students build practical digital skills at their own pace.
+            </p>
+            <p class="lead-text">
+              Whether you are exploring <strong>Web Development</strong>, <strong>Graphic Design</strong>, or <strong>Digital Marketing</strong>, EduConnect brings structured lessons, downloadable study notes, interactive checkpoint quizzes, and personal progress tracking together in one clear workspace.
+            </p>
+            <div class="hero-actions">
+              <a href="courses.html" class="btn-primary">Explore Courses</a>
+              <a href="contact.html" class="btn-outline">Contact Our Team</a>
+            </div>
+          </div>
+
+          <div class="about-visual-card">
+            <img
+              class="about-visual-img"
+              src="https://i.ibb.co/PvYnPsL4/image-6.png"
+              alt="Students collaborating on digital learning projects at EduConnect"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MISSION & VISION SECTION
+         ===================================================================== -->
+    <section class="mission-vision-section" aria-label="Mission and Vision">
+      <div class="container">
+        <div class="mv-grid">
+          <article class="mv-card">
+            <div class="mv-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <h2 class="mv-title">Our Mission</h2>
+            <p class="mv-text">
+              To make high-quality, beginner-accessible skill education simple and engaging for every learner by combining clear instructor-led modules, practical study resources, and self-paced interactive assessments.
+            </p>
+          </article>
+
+          <article class="mv-card">
+            <div class="mv-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h2 class="mv-title">Our Vision</h2>
+            <p class="mv-text">
+              To bridge the gap between academic study and real-world digital readiness—giving students everywhere the confidence, portfolio foundations, and measurable learning habits needed to thrive in modern careers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. PURPOSE & BENEFITS FOR STUDENTS
+         ===================================================================== -->
+    <section class="benefits-section" aria-labelledby="benefitsHeading">
+      <div class="container">
+        <h2 id="benefitsHeading" class="section-heading">How EduConnect Benefits Students</h2>
+        <p class="section-sub">
+          Every feature on EduConnect is built around clarity, flexibility, and active practice so learners can turn curiosity into real capability.
+        </p>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Beginner-Friendly Curriculum</h3>
+            <p class="benefit-desc">
+              Courses start from first principles with clear learning objectives and zero prior technical background required.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Downloadable Study Notes</h3>
+            <p class="benefit-desc">
+              Access concise PDF and TXT lecture guides directly inside each course so you can review key concepts offline anytime.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3 class="benefit-title">Interactive Quizzes &amp; Tracking</h3>
+            <p class="benefit-desc">
+              Check your understanding with instant answer feedback and track your completion percentage across all enrolled courses.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       5. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-brand">EduConnect</div>
+    <p class="footer-tagline">Learn Without Limits. Discover Your Potential.</p>
+    <hr class="footer-divider" />
+
+    <div class="footer-columns">
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-list">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#footer">Privacy Policy</a></li>
+          <li><a href="#footer">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-copy">&copy; 2026 EduConnect. All Rights Reserved.</p>
+  </footer>
+
+  <!-- =====================================================================
+       6. EDUCONNECT LEARNING ASSISTANT WIDGET (RULE-BASED PROTOTYPE)
+       ===================================================================== -->
+  <button
+    type="button"
+    id="eduChatLauncher"
+    class="edu-chat-launcher"
+    aria-label="Open EduConnect Learning Assistant"
+    aria-expanded="false"
+    aria-controls="eduChatWindow"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span>Ask Assistant</span>
+  </button>
+
+  <section id="eduChatWindow" class="edu-chat-window" role="dialog" aria-label="EduConnect Learning Assistant">
+    <div class="edu-chat-header">
+      <div class="edu-chat-header-info">
+        <div class="edu-chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+            <circle cx="9" cy="13" r="1" />
+            <circle cx="15" cy="13" r="1" />
+          </svg>
+        </div>
+        <div>
+          <div class="edu-chat-title">EduConnect Learning Assistant</div>
+          <div class="edu-chat-status">Simulated Course &amp; Site Guide</div>
+        </div>
+      </div>
+      <button type="button" id="eduChatClose" class="edu-chat-close" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="eduChatMessages" class="edu-chat-messages" aria-live="polite">
+      <div class="edu-msg edu-msg--bot">
+        Hi! I'm your EduConnect Learning Assistant. How can I help you today?
+      </div>
+    </div>
+
+    <div class="edu-chat-suggestions" aria-label="Suggested questions">
+      <button type="button" class="edu-chip" data-question="What courses are available?">What courses are available?</button>
+      <button type="button" class="edu-chip" data-question="Which course should I choose?">Which course should I choose?</button>
+      <button type="button" class="edu-chip" data-question="Tell me about Web Development.">Tell me about Web Development.</button>
+      <button type="button" class="edu-chip" data-question="How do I enroll?">How do I enroll?</button>
+    </div>
+
+    <form id="eduChatForm" class="edu-chat-form" autocomplete="off">
+      <input
+        type="text"
+        id="eduChatInput"
+        class="edu-chat-input"
+        placeholder="Ask about courses, filters, login..."
+        aria-label="Type your message"
+      />
+      <button type="submit" class="edu-chat-send">Send</button>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const primaryNav = document.getElementById('primaryNav');
+      const iconOpen = document.getElementById('hamburgerIconOpen');
+      const iconClose = document.getElementById('hamburgerIconClose');
+
+      if (menuBtn && primaryNav) {
+        const setMobileMenuState = (isOpen) => {
+          primaryNav.classList.toggle('is-open', isOpen);
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+          if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+        };
+
+        menuBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const willOpen = !primaryNav.classList.contains('is-open');
+          setMobileMenuState(willOpen);
+        });
+
+        primaryNav.querySelectorAll('.nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            setMobileMenuState(false);
+          });
+        });
+
+        document.addEventListener('click', (event) => {
+          if (
+            primaryNav.classList.contains('is-open') &&
+            !primaryNav.contains(event.target) &&
+            !menuBtn.contains(event.target)
+          ) {
+            setMobileMenuState(false);
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+            menuBtn.focus();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768 && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+          }
+        });
+      }
+
+      // 2. EduConnect Learning Assistant (Simulated Keyword & Intent Logic)
+      const chatLauncher = document.getElementById('eduChatLauncher');
+      const chatWindow = document.getElementById('eduChatWindow');
+      const chatClose = document.getElementById('eduChatClose');
+      const chatForm = document.getElementById('eduChatForm');
+      const chatInput = document.getElementById('eduChatInput');
+      const chatMessages = document.getElementById('eduChatMessages');
+
+      if (chatLauncher && chatWindow && chatClose && chatForm && chatInput && chatMessages) {
+        const getAssistantReply = (rawQuery) => {
+          const q = rawQuery.toLowerCase();
+
+          if (/(hi|hello|hey|good morning|good afternoon|greetings)\b/.test(q)) {
+            return 'Hello! Welcome to EduConnect. You are viewing our <strong>About Us</strong> page. Ask me about our courses, mission, or how to enroll!';
+          }
+          if (q.includes('web development') || q.includes('html') || q.includes('css') || q.includes('javascript') || q.includes('coding')) {
+            return '<strong>Web Development</strong> (Technology • Beginner Level • 6 Weeks, taught by John Smith) teaches HTML structures, CSS page design, and interactive JavaScript. <a href="course-details.html?course=web-development">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('graphic design') || q.includes('creative') || q.includes('design')) {
+            return '<strong>Graphic Design</strong> (Creative Design • Beginner Level • 5 Weeks, taught by Sarah Jenkins) covers typography hierarchy, color harmony, and digital brand graphics. <a href="course-details.html?course=graphic-design">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('digital marketing') || q.includes('marketing') || q.includes('business') || q.includes('seo')) {
+            return '<strong>Digital Marketing</strong> (Business • Beginner Level • 4 Weeks, taught by David Chen) covers audience targeting, search/social campaigns, and conversion analytics. <a href="course-details.html?course=digital-marketing">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('which course') || q.includes('choose') || q.includes('recommend') || q.includes('interest')) {
+            return 'Here is a quick guide to choosing:<br>• Love building websites &amp; coding? Pick <strong>Web Development</strong> (Technology).<br>• Enjoy visual art &amp; branding? Pick <strong>Graphic Design</strong> (Creative Design).<br>• Interested in online promotion &amp; growth? Pick <strong>Digital Marketing</strong> (Business).';
+          }
+          if (q.includes('available') || q.includes('all courses') || q.includes('what courses') || q.includes('list')) {
+            return 'We currently offer three Beginner-level courses:<br>1. <strong>Web Development</strong> (Technology)<br>2. <strong>Graphic Design</strong> (Creative Design)<br>3. <strong>Digital Marketing</strong> (Business)<br>Browse them all on the <a href="courses.html">Courses Page &rarr;</a>';
+          }
+          if (q.includes('beginner') || q.includes('level') || q.includes('experience')) {
+            return 'All three EduConnect courses are <strong>Beginner Level</strong> with no prior experience required—ideal for students starting from scratch.';
+          }
+          if (q.includes('search') || q.includes('filter') || q.includes('category') || q.includes('categories')) {
+            return 'On the <a href="courses.html">Courses Page</a>, type keywords into the <strong>"Search for courses..."</strong> bar or click the category pills (<strong>All Courses</strong>, <strong>Technology</strong>, <strong>Business</strong>, <strong>Creative Design</strong>) to filter results instantly.';
+          }
+          if (q.includes('enroll') || q.includes('join course') || q.includes('start learning')) {
+            return 'To enroll: click <strong>View Course</strong> on any course card to open its <a href="course-details.html">Course Details Page</a>, review the syllabus and objectives, and click the blue <strong>Enroll Now</strong> button.';
+          }
+          if (q.includes('contact') || q.includes('support') || q.includes('message') || q.includes('help')) {
+            return 'Need to reach out? Visit our <a href="contact.html">Contact Page</a> to send us a message using the inquiry form.';
+          }
+          if (q.includes('register') || q.includes('sign up') || q.includes('create account') || q.includes('login') || q.includes('account')) {
+            return 'Use the top navigation bar to visit <a href="register.html">Register</a> or <a href="login.html">Login</a>. Note: authentication is simulated on the front end for this prototype.';
+          }
+          return 'I can help you explore <strong>Web Development</strong>, <strong>Graphic Design</strong>, and <strong>Digital Marketing</strong>, recommend a course, explain search/category filters, or guide you to <a href="contact.html">Contact Us</a>. Try one of the suggested questions below!';
+        };
+
+        const appendChatMessage = (content, sender) => {
+          const bubble = document.createElement('div');
+          bubble.className = `edu-msg edu-msg--${sender}`;
+          if (sender === 'user') {
+            bubble.textContent = content;
+          } else {
+            bubble.innerHTML = content;
+          }
+          chatMessages.appendChild(bubble);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const handleUserPrompt = (text) => {
+          const trimmed = text.trim();
+          if (!trimmed) return;
+          appendChatMessage(trimmed, 'user');
+          const reply = getAssistantReply(trimmed);
+          window.setTimeout(() => appendChatMessage(reply, 'bot'), 180);
+        };
+
+        const toggleChat = (forceOpen) => {
+          const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !chatWindow.classList.contains('is-open');
+          chatWindow.classList.toggle('is-open', shouldOpen);
+          chatLauncher.setAttribute('aria-expanded', String(shouldOpen));
+          if (shouldOpen) chatInput.focus();
+        };
+
+        chatLauncher.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          toggleChat();
+        });
+
+        chatClose.addEventListener('click', (event) => {
+          event.preventDefault();
+          toggleChat(false);
+        });
+
+        chatForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          handleUserPrompt(chatInput.value);
+          chatInput.value = '';
+        });
+
+        document.querySelectorAll('.edu-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const question = chip.getAttribute('data-question') || chip.textContent;
+            handleUserPrompt(question);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

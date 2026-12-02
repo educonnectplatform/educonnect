@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect — Course Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       EDUCONNECT DESIGN SYSTEM TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --color-primary: #3B82F6;
+      --color-primary-hover: #2563EB;
+      --color-navy: #1E3A5F;
+      --color-text-dark: #1E293B;
+      --color-text-body: #475569;
+      --color-text-muted: #64748B;
+      --color-bg-page: #FFFFFF;
+      --color-bg-subtle: #F8FAFC;
+      --color-bg-surface: #F1F5F9;
+      --color-border: #E2E8F0;
+      --color-light-blue: #DCEBFA;
+      --color-light-blue-hover: #C8E0F8;
+      --radius-btn: 4px;
+      --radius-card: 12px;
+      --container-max: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--color-bg-page);
+      color: var(--color-text-dark);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    a,
+    a:visited,
+    a:hover,
+    a:focus {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       1. HEADER & DESKTOP NAVIGATION BAR (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .navbar {
+      background-color: var(--color-bg-page);
+      border-bottom: 1.5px solid var(--color-primary);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+      position: relative;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--color-navy);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-navy);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-link.active {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-subtle);
+      border: 1.5px solid var(--color-navy);
+      border-radius: var(--radius-btn);
+      color: var(--color-navy);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      z-index: 45;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-menu-btn:hover,
+    .mobile-menu-btn:focus-visible {
+      background-color: var(--color-light-blue);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      outline: none;
+    }
+
+    /* =====================================================================
+       2. COURSE DETAILS MAIN SECTION (MATCHING HIGH-FIDELITY FIGMA DESIGN)
+       ===================================================================== */
+    .course-details-section {
+      padding: 36px 0 64px;
+    }
+
+    .course-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--color-primary);
+    }
+
+    .course-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switcher-label {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-right: 4px;
+    }
+
+    .switcher-pill {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .switcher-pill:hover {
+      background-color: var(--color-light-blue-hover);
+    }
+
+    .switcher-pill.active {
+      font-weight: 600;
+      border-color: var(--color-primary);
+      background-color: var(--color-light-blue);
+    }
+
+    .course-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .course-subtitle {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      margin-bottom: 26px;
+    }
+
+    .course-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: start;
+      gap: 44px;
+      margin-bottom: 36px;
+    }
+
+    .course-media-frame {
+      width: 100%;
+      max-width: 500px;
+      height: 310px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--color-bg-surface);
+      box-shadow: 0 8px 24px rgba(30, 58, 95, 0.08);
+    }
+
+    .course-hero-img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .course-info-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 6px;
+    }
+
+    .info-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--color-text-body);
+    }
+
+    .info-list strong {
+      font-weight: 600;
+      color: var(--color-text-dark);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 28px;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary.is-enrolled {
+      background-color: #0F766E;
+    }
+
+    .enroll-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 6px;
+      color: #065F46;
+      font-size: 0.8375rem;
+      font-weight: 500;
+      max-width: 420px;
+    }
+
+    .enroll-banner.is-visible {
+      display: block;
+    }
+
+    .details-text-block {
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    .section-subheading {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--color-text-dark);
+      margin-bottom: 8px;
+    }
+
+    .description-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.875rem;
+      color: var(--color-text-body);
+      line-height: 1.65;
+    }
+
+    .objectives-intro {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      margin-bottom: 8px;
+    }
+
+    .objectives-list {
+      padding-left: 20px;
+      font-size: 0.875rem;
+      color: var(--color-text-body);
+      line-height: 1.8;
+    }
+
+    /* =====================================================================
+       3B. LEARNING MATERIALS & DOWNLOAD SECTION
+       ===================================================================== */
+    .materials-block {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--color-border);
+      max-width: 780px;
+    }
+
+    .materials-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .prototype-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .materials-intro {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .material-card {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .material-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 6px 16px rgba(30, 58, 95, 0.06);
+    }
+
+    .material-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .material-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1.35;
+    }
+
+    .file-type-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .file-type-tag--pdf {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .file-type-tag--txt {
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+    }
+
+    .material-desc {
+      font-size: 0.83rem;
+      color: var(--color-text-body);
+      line-height: 1.55;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8375rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-download:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    .btn-download:active {
+      transform: translateY(1px);
+    }
+
+    .download-toast {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      color: var(--color-navy);
+      font-size: 0.825rem;
+      font-weight: 500;
+    }
+
+    .download-toast.is-visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       3C. ONLINE QUIZ SECTION
+       ===================================================================== */
+    .quiz-block {
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid var(--color-border);
+      max-width: 780px;
+    }
+
+    .quiz-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-progress-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .quiz-intro {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .quiz-card {
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 22px;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--color-border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background-color: var(--color-primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .quiz-question-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      padding: 12px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      color: var(--color-text-dark);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--color-primary);
+      background-color: #F4F8FE;
+    }
+
+    .quiz-option-btn.is-selected {
+      border-color: var(--color-primary);
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+      font-weight: 600;
+    }
+
+    .quiz-option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--color-bg-surface);
+      color: var(--color-navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-option-btn.is-selected .quiz-option-letter {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .quiz-validation-msg {
+      display: none;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #DC2626;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-validation-msg.is-visible {
+      display: block;
+    }
+
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      color: var(--color-navy);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--color-border);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quiz-btn-outline:hover:not(:disabled) {
+      border-color: var(--color-navy);
+      background-color: var(--color-bg-surface);
+    }
+
+    .quiz-btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-results {
+      display: none;
+    }
+
+    .quiz-results.is-visible {
+      display: block;
+    }
+
+    .quiz-score-banner {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--color-primary);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quiz-score-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+    }
+
+    .quiz-score-feedback {
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+    }
+
+    .quiz-score-pill {
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .quiz-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-review-item {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    .quiz-review-q {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 10px;
+    }
+
+    .quiz-review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quiz-review-opt {
+      font-size: 0.835rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-bg-subtle);
+      color: var(--color-text-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quiz-review-opt--correct {
+      background-color: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .quiz-review-opt--wrong {
+      background-color: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+      font-weight: 600;
+    }
+
+    .quiz-review-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 40px 24px 30px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: #E2E8F0;
+      margin-bottom: 22px;
+    }
+
+    .footer-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      max-width: var(--container-max);
+      margin: 0 auto 24px;
+    }
+
+    .footer-columns {
+      display: flex;
+      justify-content: center;
+      gap: 72px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .footer-col-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.8125rem;
+      color: #E2E8F0;
+      line-height: 1.9;
+    }
+
+    .footer-list a {
+      color: #E2E8F0;
+    }
+
+    .footer-list a:hover {
+      text-decoration: underline;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: #CBD5E1;
+    }
+
+    /* =====================================================================
+       5. ENROLLMENT CONFIRMATION MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-light-blue);
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 0.875rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 820px) {
+      .course-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .course-media-frame {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-page);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1.5px solid var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 24px 18px;
+        gap: 4px;
+        z-index: 50;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 4px;
+        border-bottom: 1px solid var(--color-bg-surface);
+      }
+
+      .nav-links .nav-link:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .materials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .course-media-frame,
+      .course-hero-img {
+        height: 230px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    /* =====================================================================
+       6. EDUCONNECT LEARNING ASSISTANT (SIMULATED CHATBOT WIDGET)
+       ===================================================================== */
+    .edu-chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 10px 26px rgba(30, 58, 95, 0.24);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .edu-chat-launcher:hover {
+      background-color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .edu-chat-window {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 60;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      height: 500px;
+      max-height: calc(100vh - 110px);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .edu-chat-window.is-open {
+      display: flex;
+    }
+
+    .edu-chat-header {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    .edu-chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .edu-chat-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .edu-chat-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .edu-chat-status {
+      font-size: 0.72rem;
+      color: var(--color-light-blue);
+    }
+
+    .edu-chat-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .edu-chat-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .edu-chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      background-color: var(--color-bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.825rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .edu-msg--bot {
+      align-self: flex-start;
+      background-color: #FFFFFF;
+      color: var(--color-text-dark);
+      border: 1px solid var(--color-border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .edu-msg--bot a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .edu-msg--user {
+      align-self: flex-end;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .edu-chat-suggestions {
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .edu-chip {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edu-chip:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-light-blue-hover);
+    }
+
+    .edu-chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .edu-chat-input {
+      flex: 1;
+      height: 38px;
+      padding: 8px 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--color-text-dark);
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .edu-chat-input:focus {
+      border-color: var(--color-primary);
+      background-color: #FFFFFF;
+    }
+
+    .edu-chat-send {
+      height: 38px;
+      padding: 0 14px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .edu-chat-send:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    @media (max-width: 480px) {
+      .edu-chat-launcher {
+        right: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+        font-size: 0.8125rem;
+      }
+
+      .edu-chat-window {
+        right: 16px;
+        bottom: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION BAR (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="EduConnect Home">
+        <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+          <path d="M18 2L4 8.5L18 15L32 8.5L18 2Z" fill="#1E3A5F" />
+          <path d="M10 11.5V15.5C10 17.5 13.6 19 18 19C22.4 19 26 17.5 26 15.5V11.5L18 15.2L10 11.5Z" fill="#3B82F6" />
+          <path d="M30 9.5V16" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M5 20.5C9.5 19.2 14.5 20.2 18 22.8C21.5 20.2 26.5 19.2 31 20.5V26.5C26.5 25.2 21.5 26.2 18 28.5C14.5 26.2 9.5 25.2 5 26.5V20.5Z" fill="#3B82F6" />
+          <path d="M7 21.8C10.5 20.9 14.5 21.7 18 24C21.5 21.7 25.5 20.9 29 21.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">EduConnect</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <svg id="hamburgerIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg id="hamburgerIconClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display: none;">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="courses.html" class="nav-link active" aria-current="page">Courses</a>
+        <a href="my-progress.html" class="nav-link">My Progress</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         2. COURSE DETAILS SECTION
+         ===================================================================== -->
+    <section class="course-details-section">
+      <div class="container">
+        <!-- Back Link & Quick Course Switcher -->
+        <div class="course-nav-bar">
+          <a href="courses.html" class="back-link">&larr; Back to All Courses</a>
+
+          <div class="course-switcher" role="group" aria-label="Select a course to view">
+            <span class="switcher-label">Selected Course:</span>
+            <button type="button" class="switcher-pill active" data-course-slug="web-development">Web Development</button>
+            <button type="button" class="switcher-pill" data-course-slug="graphic-design">Graphic Design</button>
+            <button type="button" class="switcher-pill" data-course-slug="digital-marketing">Digital Marketing</button>
+          </div>
+        </div>
+
+        <!-- Course Title & Short Intro -->
+        <h1 id="courseTitle" class="course-title">Web Development</h1>
+        <p id="courseSubtitle" class="course-subtitle">
+          Learn the fundamentals of web development using HTML, CSS and JavaScript.
+        </p>
+
+        <!-- Two-Column Course Image + Course Information -->
+        <div class="course-overview-grid">
+          <div class="course-media-frame">
+            <img
+              id="courseImage"
+              class="course-hero-img"
+              src="https://i.ibb.co/YBrD7j9p/image-3.png"
+              alt="Web Development course"
+            />
+          </div>
+
+          <div class="course-info-panel">
+            <h2 class="info-heading">Course Information</h2>
+            <ul class="info-list">
+              <li><strong>Level:</strong> <span id="courseLevel">Beginner</span></li>
+              <li><strong>Duration:</strong> <span id="courseDuration">6 Weeks</span></li>
+              <li><strong>Category:</strong> <span id="courseCategory">Technology</span></li>
+              <li><strong>Instructor:</strong> <span id="courseInstructor">John Smith</span></li>
+            </ul>
+
+            <button type="button" id="enrollNowBtn" class="btn-primary">Enroll Now</button>
+            <div id="enrollBanner" class="enroll-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Course Description -->
+        <div class="details-text-block">
+          <h2 class="section-subheading">Course Description</h2>
+          <div id="courseDescription" class="description-paragraphs">
+            <p>This course introduces students to the fundamentals of web development.</p>
+            <p>Students will learn how to create and design websites using HTML, CSS and JavaScript.</p>
+          </div>
+        </div>
+
+        <!-- Learning Objectives -->
+        <div class="details-text-block">
+          <h2 class="section-subheading">Learning Objectives</h2>
+          <p class="objectives-intro">By the end of this course, students will be able to:</p>
+          <ol id="learningObjectives" class="objectives-list">
+            <li>Understand basic HTML structures.</li>
+            <li>Apply CSS to design web pages.</li>
+            <li>Create interactive websites using JavaScript.</li>
+          </ol>
+        </div>
+
+        <!-- Learning Materials & Download Section -->
+        <div class="materials-block" aria-labelledby="learningMaterialsHeading">
+          <div class="materials-header-row">
+            <h2 id="learningMaterialsHeading" class="section-subheading" style="margin-bottom: 0;">Learning Materials</h2>
+            <span class="prototype-badge">Sample Prototype Study Resources</span>
+          </div>
+          <p class="materials-intro">
+            Download sample study guides and lecture notes for <strong id="materialsCourseLabel">Web Development</strong>.
+          </p>
+
+          <div id="learningMaterialsGrid" class="materials-grid"></div>
+
+          <div id="downloadToast" class="download-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Online Quiz Section -->
+        <div class="quiz-block" aria-labelledby="onlineQuizHeading">
+          <div class="quiz-header-row">
+            <h2 id="onlineQuizHeading" class="section-subheading" style="margin-bottom: 0;">Online Quiz</h2>
+            <span id="quizProgressBadge" class="quiz-progress-badge">Question 1 of 3</span>
+          </div>
+          <p class="quiz-intro">
+            Test your understanding of <strong id="quizCourseLabel">Web Development</strong> with this 3-question checkpoint quiz.
+          </p>
+
+          <div class="quiz-card">
+            <!-- Active Question View -->
+            <div id="quizQuestionView">
+              <div class="quiz-progress-track" aria-hidden="true">
+                <div id="quizProgressFill" class="quiz-progress-fill"></div>
+              </div>
+
+              <h3 id="quizQuestionText" class="quiz-question-text"></h3>
+
+              <div id="quizOptionsList" class="quiz-options-list" role="radiogroup" aria-labelledby="quizQuestionText"></div>
+
+              <div id="quizValidationMsg" class="quiz-validation-msg" role="alert">
+                Please select an answer before proceeding.
+              </div>
+
+              <div class="quiz-controls">
+                <button type="button" id="quizPrevBtn" class="quiz-btn-outline">Previous</button>
+                <button type="button" id="quizNextBtn" class="btn-primary">Next</button>
+              </div>
+            </div>
+
+            <!-- Quiz Results & Answer Review View -->
+            <div id="quizResultsView" class="quiz-results" aria-live="polite">
+              <div class="quiz-score-banner">
+                <div>
+                  <div id="quizScoreHeadline" class="quiz-score-title">Score: 3 / 3</div>
+                  <p id="quizScoreFeedback" class="quiz-score-feedback"></p>
+                </div>
+                <div id="quizPercentageBadge" class="quiz-score-pill">100%</div>
+              </div>
+
+              <div id="quizReviewList" class="quiz-review-list"></div>
+
+              <button type="button" id="quizRetakeBtn" class="btn-primary">Retake Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       3. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-brand">EduConnect</div>
+    <p class="footer-tagline">Learn Without Limits. Discover Your Potential.</p>
+    <hr class="footer-divider" />
+
+    <div class="footer-columns">
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-list">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#footer">Privacy Policy</a></li>
+          <li><a href="#footer">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-copy">&copy; 2026 EduConnect. All Rights Reserved.</p>
+  </footer>
+
+  <!-- =====================================================================
+       4. ENROLLMENT CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="enrollModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="enrollModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h3 id="enrollModalTitle" class="modal-title">Enrollment Confirmed!</h3>
+      <p id="enrollModalText" class="modal-text">
+        You have successfully enrolled in Web Development.
+      </p>
+      <button type="button" id="closeEnrollModalBtn" class="btn-primary" style="width: 100%;">Continue</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       5. EDUCONNECT LEARNING ASSISTANT WIDGET (RULE-BASED PROTOTYPE)
+       ===================================================================== -->
+  <button
+    type="button"
+    id="eduChatLauncher"
+    class="edu-chat-launcher"
+    aria-label="Open EduConnect Learning Assistant"
+    aria-expanded="false"
+    aria-controls="eduChatWindow"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span>Ask Assistant</span>
+  </button>
+
+  <section id="eduChatWindow" class="edu-chat-window" role="dialog" aria-label="EduConnect Learning Assistant">
+    <div class="edu-chat-header">
+      <div class="edu-chat-header-info">
+        <div class="edu-chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+            <circle cx="9" cy="13" r="1" />
+            <circle cx="15" cy="13" r="1" />
+          </svg>
+        </div>
+        <div>
+          <div class="edu-chat-title">EduConnect Learning Assistant</div>
+          <div class="edu-chat-status">Simulated Course &amp; Site Guide</div>
+        </div>
+      </div>
+      <button type="button" id="eduChatClose" class="edu-chat-close" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="eduChatMessages" class="edu-chat-messages" aria-live="polite">
+      <div class="edu-msg edu-msg--bot">
+        Hi! I'm your EduConnect Learning Assistant. How can I help you today?
+      </div>
+    </div>
+
+    <div class="edu-chat-suggestions" aria-label="Suggested questions">
+      <button type="button" class="edu-chip" data-question="What courses are available?">What courses are available?</button>
+      <button type="button" class="edu-chip" data-question="Which course should I choose?">Which course should I choose?</button>
+      <button type="button" class="edu-chip" data-question="Tell me about Web Development.">Tell me about Web Development.</button>
+      <button type="button" class="edu-chip" data-question="How do I enroll?">How do I enroll?</button>
+    </div>
+
+    <form id="eduChatForm" class="edu-chat-form" autocomplete="off">
+      <input
+        type="text"
+        id="eduChatInput"
+        class="edu-chat-input"
+        placeholder="Ask about courses, filters, login..."
+        aria-label="Type your message"
+      />
+      <button type="submit" class="edu-chat-send">Send</button>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const primaryNav = document.getElementById('primaryNav');
+      const iconOpen = document.getElementById('hamburgerIconOpen');
+      const iconClose = document.getElementById('hamburgerIconClose');
+
+      if (menuBtn && primaryNav) {
+        const setMobileMenuState = (isOpen) => {
+          primaryNav.classList.toggle('is-open', isOpen);
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+          if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+        };
+
+        menuBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const willOpen = !primaryNav.classList.contains('is-open');
+          setMobileMenuState(willOpen);
+        });
+
+        primaryNav.querySelectorAll('.nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            setMobileMenuState(false);
+          });
+        });
+
+        document.addEventListener('click', (event) => {
+          if (
+            primaryNav.classList.contains('is-open') &&
+            !primaryNav.contains(event.target) &&
+            !menuBtn.contains(event.target)
+          ) {
+            setMobileMenuState(false);
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+            menuBtn.focus();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768 && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+          }
+        });
+      }
+
+      // 2. Dynamic Course Catalog Data (Including Learning Materials & Quizzes)
+      const COURSES_DATA = {
+        'web-development': {
+          slug: 'web-development',
+          title: 'Web Development',
+          subtitle: 'Learn the fundamentals of web development using HTML, CSS and JavaScript.',
+          image: 'https://i.ibb.co/YBrD7j9p/image-3.png',
+          level: 'Beginner',
+          duration: '6 Weeks',
+          category: 'Technology',
+          instructor: 'John Smith',
+          description: [
+            'This course introduces students to the fundamentals of web development.',
+            'Students will learn how to create and design websites using HTML, CSS and JavaScript.'
+          ],
+          objectives: [
+            'Understand basic HTML structures.',
+            'Apply CSS to design web pages.',
+            'Create interactive websites using JavaScript.'
+          ],
+          quiz: [
+            {
+              question: '1. What does HTML stand for?',
+              options: [
+                'Hyper Text Markup Language',
+                'High Text Machine Language',
+                'Hyper Tool Multi Language',
+                'Home Text Markup Language'
+              ],
+              correctIndex: 0
+            },
+            {
+              question: '2. Which language is used to style web pages?',
+              options: ['HTML', 'CSS', 'SQL', 'Python'],
+              correctIndex: 1
+            },
+            {
+              question: '3. Which language adds interactivity to websites?',
+              options: ['JavaScript', 'HTML', 'CSS', 'XML'],
+              correctIndex: 0
+            }
+          ],
+          materials: [
+            {
+              title: 'HTML & CSS Beginner Notes',
+              description: 'Structured guide covering semantic HTML5 tags, page layout box model, Flexbox, and responsive CSS styling.',
+              fileType: 'PDF',
+              fileName: 'HTML_and_CSS_Beginner_Notes.pdf',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Web Development | Resource: HTML & CSS Beginner Notes\n' +
+                '================================================================\n\n' +
+                '1. SEMANTIC HTML5 STRUCTURE\n' +
+                '   - <header>, <nav>, <main>, <section>, <article>, <footer>\n' +
+                '   - Always include <meta name="viewport" content="width=device-width, initial-scale=1.0">.\n\n' +
+                '2. CSS BOX MODEL & FLEXBOX\n' +
+                '   - Content -> Padding -> Border -> Margin\n' +
+                '   - Use display: flex and display: grid for responsive multi-column layouts.\n'
+            },
+            {
+              title: 'JavaScript Fundamentals',
+              description: 'Quick-reference notes on variables, functions, DOM selection, and interactive event listeners.',
+              fileType: 'TXT',
+              fileName: 'JavaScript_Fundamentals.txt',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Web Development | Resource: JavaScript Fundamentals\n' +
+                '================================================================\n\n' +
+                '1. VARIABLES & FUNCTIONS\n' +
+                '   const courseTitle = "Web Development";\n' +
+                '   function greetStudent(name) { return "Welcome, " + name + "!"; }\n\n' +
+                '2. DOM MANIPULATION & EVENTS\n' +
+                '   const btn = document.querySelector("#enrollNowBtn");\n' +
+                '   btn.addEventListener("click", () => console.log("Enrolled!"));\n'
+            }
+          ]
+        },
+        'graphic-design': {
+          slug: 'graphic-design',
+          title: 'Graphic Design',
+          subtitle: 'Learn creative design skills across typography, color theory, and digital layout.',
+          image: 'https://i.ibb.co/0RFWnV3d/image-4.png',
+          level: 'Beginner',
+          duration: '5 Weeks',
+          category: 'Creative Design',
+          instructor: 'Sarah Jenkins',
+          description: [
+            'This course introduces students to the core principles of visual communication and creative design.',
+            'Students will learn how to combine typography, color harmony, and composition to craft engaging digital graphics.'
+          ],
+          objectives: [
+            'Master typography hierarchy and visual alignment.',
+            'Build harmonious color palettes for digital branding.',
+            'Create polished social media and promotional graphics.'
+          ],
+          quiz: [
+            {
+              question: '1. Which principle helps create visual balance?',
+              options: ['Alignment', 'Randomness', 'Confusion', 'Noise'],
+              correctIndex: 0
+            },
+            {
+              question: '2. Which colour model is commonly used for digital screens?',
+              options: ['CMYK', 'RGB', 'Grayscale', 'Pantone'],
+              correctIndex: 1
+            },
+            {
+              question: '3. What is typography?',
+              options: [
+                'The arrangement and styling of text',
+                'Image editing',
+                'Video recording',
+                'Data analysis'
+              ],
+              correctIndex: 0
+            }
+          ],
+          materials: [
+            {
+              title: 'Introduction to Graphic Design',
+              description: 'Foundational handbook on visual hierarchy, grid alignment, whitespace, and brand composition.',
+              fileType: 'PDF',
+              fileName: 'Introduction_to_Graphic_Design.pdf',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Graphic Design | Resource: Introduction to Graphic Design\n' +
+                '================================================================\n\n' +
+                '1. CORE DESIGN PRINCIPLES\n' +
+                '   - Contrast: Guide the viewer eye to primary focal points.\n' +
+                '   - Alignment & Proximity: Group related elements cleanly on a grid.\n' +
+                '   - Whitespace: Give layouts breathing room for readability.\n'
+            },
+            {
+              title: 'Colour Theory and Design Principles',
+              description: 'Practical reference covering RGB vs. CMYK color models, contrast ratios, and typography pairing.',
+              fileType: 'TXT',
+              fileName: 'Colour_Theory_and_Design_Principles.txt',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Graphic Design | Resource: Colour Theory and Design Principles\n' +
+                '================================================================\n\n' +
+                '1. COLOUR HARMONIES\n' +
+                '   - Primary, Secondary, and Tertiary color wheels.\n' +
+                '   - Complementary and Analogous palettes for balanced UI & print assets.\n\n' +
+                '2. TYPOGRAPHY HIERARCHY\n' +
+                '   - Pair a bold display heading weight with a clean readable body font.\n'
+            }
+          ]
+        },
+        'digital-marketing': {
+          slug: 'digital-marketing',
+          title: 'Digital Marketing',
+          subtitle: 'Learn online marketing strategies across search, social media, and content campaigns.',
+          image: 'https://i.ibb.co/dvMNvGp/image-5.png',
+          level: 'Beginner',
+          duration: '4 Weeks',
+          category: 'Business',
+          instructor: 'David Chen',
+          description: [
+            'This course introduces students to modern online marketing strategies and digital audience growth.',
+            'Students will learn how to plan campaigns, optimize search visibility, and measure engagement performance.'
+          ],
+          objectives: [
+            'Identify target audiences and craft clear value propositions.',
+            'Plan content for search engines and social media channels.',
+            'Analyze campaign metrics to improve engagement and conversions.'
+          ],
+          quiz: [
+            {
+              question: '1. What does SEO stand for?',
+              options: [
+                'Search Engine Optimization',
+                'Social Email Operation',
+                'Search Entry Option',
+                'Sales Engagement Order'
+              ],
+              correctIndex: 0
+            },
+            {
+              question: '2. Which platform is commonly used for social media marketing?',
+              options: ['Instagram', 'Calculator', 'Notepad', 'File Explorer'],
+              correctIndex: 0
+            },
+            {
+              question: '3. What is a target audience?',
+              options: [
+                'A specific group of people a business wants to reach',
+                'All computer users',
+                'Only employees',
+                'Website developers'
+              ],
+              correctIndex: 0
+            }
+          ],
+          materials: [
+            {
+              title: 'Digital Marketing Fundamentals',
+              description: 'Overview of customer personas, marketing funnels, SEO basics, and campaign KPIs.',
+              fileType: 'PDF',
+              fileName: 'Digital_Marketing_Fundamentals.pdf',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Digital Marketing | Resource: Digital Marketing Fundamentals\n' +
+                '================================================================\n\n' +
+                '1. THE DIGITAL MARKETING FUNNEL\n' +
+                '   - Awareness -> Consideration -> Conversion -> Retention.\n\n' +
+                '2. SEARCH ENGINE OPTIMIZATION (SEO)\n' +
+                '   - Keyword intent research, clear page headings, and helpful content.\n'
+            },
+            {
+              title: 'Social Media Marketing Notes',
+              description: 'Actionable checklist for content calendars, audience engagement, and conversion tracking.',
+              fileType: 'TXT',
+              fileName: 'Social_Media_Marketing_Notes.txt',
+              sampleContent:
+                'EDUCONNECT SAMPLE STUDY RESOURCE (PROTOTYPE)\n' +
+                'Course: Digital Marketing | Resource: Social Media Marketing Notes\n' +
+                '================================================================\n\n' +
+                '1. CONTENT PLANNING\n' +
+                '   - Define target audience goals before choosing social channels.\n' +
+                '   - Balance educational posts, brand storytelling, and clear calls to action.\n'
+            }
+          ]
+        }
+      };
+
+      // 3. DOM References
+      const courseTitleEl = document.getElementById('courseTitle');
+      const courseSubtitleEl = document.getElementById('courseSubtitle');
+      const courseImageEl = document.getElementById('courseImage');
+      const courseLevelEl = document.getElementById('courseLevel');
+      const courseDurationEl = document.getElementById('courseDuration');
+      const courseCategoryEl = document.getElementById('courseCategory');
+      const courseInstructorEl = document.getElementById('courseInstructor');
+      const courseDescriptionEl = document.getElementById('courseDescription');
+      const learningObjectivesEl = document.getElementById('learningObjectives');
+      const materialsCourseLabelEl = document.getElementById('materialsCourseLabel');
+      const learningMaterialsGridEl = document.getElementById('learningMaterialsGrid');
+      const downloadToastEl = document.getElementById('downloadToast');
+      const switcherPills = document.querySelectorAll('.switcher-pill');
+
+      const quizCourseLabelEl = document.getElementById('quizCourseLabel');
+      const quizProgressBadgeEl = document.getElementById('quizProgressBadge');
+      const quizProgressFillEl = document.getElementById('quizProgressFill');
+      const quizQuestionViewEl = document.getElementById('quizQuestionView');
+      const quizQuestionTextEl = document.getElementById('quizQuestionText');
+      const quizOptionsListEl = document.getElementById('quizOptionsList');
+      const quizValidationMsgEl = document.getElementById('quizValidationMsg');
+      const quizPrevBtn = document.getElementById('quizPrevBtn');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+      const quizResultsViewEl = document.getElementById('quizResultsView');
+      const quizScoreHeadlineEl = document.getElementById('quizScoreHeadline');
+      const quizScoreFeedbackEl = document.getElementById('quizScoreFeedback');
+      const quizPercentageBadgeEl = document.getElementById('quizPercentageBadge');
+      const quizReviewListEl = document.getElementById('quizReviewList');
+      const quizRetakeBtn = document.getElementById('quizRetakeBtn');
+
+      const enrollNowBtn = document.getElementById('enrollNowBtn');
+      const enrollBanner = document.getElementById('enrollBanner');
+      const enrollModal = document.getElementById('enrollModal');
+      const enrollModalTitle = document.getElementById('enrollModalTitle');
+      const enrollModalText = document.getElementById('enrollModalText');
+      const closeEnrollModalBtn = document.getElementById('closeEnrollModalBtn');
+
+      // Persistent Learning Progress Store (Shared with Homepage Dashboard)
+      const STORAGE_KEY = 'educonnect_learning_progress_v1';
+
+      const loadProgressStore = () => {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return {
+              enrolled: [],
+              downloads: { 'web-development': [], 'graphic-design': [], 'digital-marketing': [] },
+              quizzes: {}
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            enrolled: Array.isArray(parsed.enrolled) ? parsed.enrolled : [],
+            downloads: Object.assign(
+              { 'web-development': [], 'graphic-design': [], 'digital-marketing': [] },
+              parsed.downloads || {}
+            ),
+            quizzes: parsed.quizzes && typeof parsed.quizzes === 'object' ? parsed.quizzes : {}
+          };
+        } catch (err) {
+          return {
+            enrolled: [],
+            downloads: { 'web-development': [], 'graphic-design': [], 'digital-marketing': [] },
+            quizzes: {}
+          };
+        }
+      };
+
+      const saveProgressStore = (store) => {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (err) {
+          // Safely ignore storage errors in restricted preview sandboxes
+        }
+      };
+
+      const initialStore = loadProgressStore();
+      const enrolledCourses = new Set(initialStore.enrolled);
+      let currentCourse = COURSES_DATA['web-development'];
+      let currentQuestionIndex = 0;
+      let selectedAnswers = [];
+      let isQuizSubmitted = false;
+
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+      // Helper: Build a valid minimal PDF Blob so downloaded .pdf files open cleanly
+      const createSamplePdfBlob = (textContent) => {
+        const safeLines = textContent
+          .split('\n')
+          .map((line) => line.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'));
+
+        let streamContent = 'BT\n/F1 11 Tf\n48 760 Td\n15 TL\n';
+        safeLines.forEach((line, index) => {
+          streamContent += index === 0 ? `(${line}) Tj\n` : `T*\n(${line}) Tj\n`;
+        });
+        streamContent += 'ET';
+
+        const objects = [
+          '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+          '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
+          '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+          `5 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`
+        ];
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        objects.forEach((obj) => {
+          offsets.push(pdf.length);
+          pdf += obj;
+        });
+
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n`;
+        pdf += '0000000000 65535 f \n';
+        for (let i = 1; i <= objects.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        return new Blob([pdf], { type: 'application/pdf' });
+      };
+
+      const downloadMaterialFile = (material) => {
+        const blob =
+          material.fileType === 'PDF'
+            ? createSamplePdfBlob(material.sampleContent)
+            : new Blob([material.sampleContent], { type: 'text/plain;charset=utf-8' });
+
+        const downloadUrl = URL.createObjectURL(blob);
+        const tempLink = document.createElement('a');
+        tempLink.href = downloadUrl;
+        tempLink.download = material.fileName;
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+
+        // Record material download activity in localStorage
+        const store = loadProgressStore();
+        if (!Array.isArray(store.downloads[currentCourse.slug])) {
+          store.downloads[currentCourse.slug] = [];
+        }
+        if (!store.downloads[currentCourse.slug].includes(material.title)) {
+          store.downloads[currentCourse.slug].push(material.title);
+          saveProgressStore(store);
+        }
+
+        if (downloadToastEl) {
+          downloadToastEl.innerHTML = `Downloaded sample resource: <strong>${material.fileName}</strong> (${material.fileType}) — Progress saved to <a href="my-progress.html" style="color:#1E3A5F;text-decoration:underline;font-weight:600;">My Progress</a>.`;
+          downloadToastEl.classList.add('is-visible');
+        }
+      };
+
+      const renderLearningMaterials = (course) => {
+        if (materialsCourseLabelEl) {
+          materialsCourseLabelEl.textContent = course.title;
+        }
+        if (downloadToastEl) {
+          downloadToastEl.classList.remove('is-visible');
+        }
+        if (!learningMaterialsGridEl) return;
+
+        learningMaterialsGridEl.innerHTML = '';
+        (course.materials || []).forEach((material) => {
+          const card = document.createElement('article');
+          card.className = 'material-card';
+
+          const badgeClass = material.fileType === 'PDF' ? 'file-type-tag--pdf' : 'file-type-tag--txt';
+
+          card.innerHTML = `
+            <div>
+              <div class="material-top">
+                <h3 class="material-title">${material.title}</h3>
+                <span class="file-type-tag ${badgeClass}">${material.fileType}</span>
+              </div>
+              <p class="material-desc">${material.description}</p>
+            </div>
+            <button type="button" class="btn-download">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download ${material.fileType}</span>
+            </button>
+          `;
+
+          const dlBtn = card.querySelector('.btn-download');
+          if (dlBtn) {
+            dlBtn.addEventListener('click', () => downloadMaterialFile(material));
+          }
+
+          learningMaterialsGridEl.appendChild(card);
+        });
+      };
+
+      // 4. Online Quiz Rendering & Evaluation Logic
+      const renderQuizQuestion = () => {
+        const questions = currentCourse.quiz || [];
+        const total = questions.length;
+        if (!total || !quizQuestionTextEl || !quizOptionsListEl) return;
+
+        const currentQ = questions[currentQuestionIndex];
+        if (quizProgressBadgeEl) {
+          quizProgressBadgeEl.textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
+        }
+        if (quizProgressFillEl) {
+          quizProgressFillEl.style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+        }
+        if (quizValidationMsgEl) {
+          quizValidationMsgEl.classList.remove('is-visible');
+        }
+
+        quizQuestionTextEl.textContent = currentQ.question;
+        quizOptionsListEl.innerHTML = '';
+
+        currentQ.options.forEach((optionText, idx) => {
+          const isSelected = selectedAnswers[currentQuestionIndex] === idx;
+          const optionBtn = document.createElement('button');
+          optionBtn.type = 'button';
+          optionBtn.className = `quiz-option-btn${isSelected ? ' is-selected' : ''}`;
+          optionBtn.setAttribute('role', 'radio');
+          optionBtn.setAttribute('aria-checked', String(isSelected));
+          optionBtn.innerHTML = `
+            <span class="quiz-option-letter">${OPTION_LETTERS[idx]}</span>
+            <span>${OPTION_LETTERS[idx]}. ${optionText}</span>
+          `;
+          optionBtn.addEventListener('click', () => {
+            selectedAnswers[currentQuestionIndex] = idx;
+            renderQuizQuestion();
+          });
+          quizOptionsListEl.appendChild(optionBtn);
+        });
+
+        if (quizPrevBtn) {
+          quizPrevBtn.disabled = currentQuestionIndex === 0;
+        }
+        if (quizNextBtn) {
+          quizNextBtn.textContent = currentQuestionIndex === total - 1 ? 'Submit Quiz' : 'Next';
+        }
+      };
+
+      const renderQuizResults = () => {
+        const questions = currentCourse.quiz || [];
+        const total = questions.length;
+        let score = 0;
+
+        if (quizReviewListEl) quizReviewListEl.innerHTML = '';
+
+        questions.forEach((qItem, qIdx) => {
+          const userChoice = selectedAnswers[qIdx];
+          const isCorrect = userChoice === qItem.correctIndex;
+          if (isCorrect) score += 1;
+
+          if (quizReviewListEl) {
+            const reviewCard = document.createElement('div');
+            reviewCard.className = 'quiz-review-item';
+
+            const qTitle = document.createElement('div');
+            qTitle.className = 'quiz-review-q';
+            qTitle.textContent = qItem.question;
+            reviewCard.appendChild(qTitle);
+
+            const optsWrap = document.createElement('div');
+            optsWrap.className = 'quiz-review-options';
+
+            qItem.options.forEach((optText, optIdx) => {
+              const row = document.createElement('div');
+              row.className = 'quiz-review-opt';
+              let statusLabel = '';
+
+              if (optIdx === qItem.correctIndex) {
+                row.classList.add('quiz-review-opt--correct');
+                statusLabel = userChoice === optIdx ? 'Your Answer • Correct' : 'Correct Answer';
+              } else if (optIdx === userChoice) {
+                row.classList.add('quiz-review-opt--wrong');
+                statusLabel = 'Your Answer • Incorrect';
+              }
+
+              row.innerHTML = `
+                <span>${OPTION_LETTERS[optIdx]}. ${optText}</span>
+                ${statusLabel ? `<span class="quiz-review-tag">${statusLabel}</span>` : ''}
+              `;
+              optsWrap.appendChild(row);
+            });
+
+            reviewCard.appendChild(optsWrap);
+            quizReviewListEl.appendChild(reviewCard);
+          }
+        });
+
+        const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+
+        // Persist quiz completion & score in localStorage
+        const store = loadProgressStore();
+        store.quizzes[currentCourse.slug] = {
+          completed: true,
+          score,
+          total,
+          percentage
+        };
+        saveProgressStore(store);
+
+        let feedbackMessage = 'Good effort! Review the highlighted answers below and retake the quiz to boost your score.';
+        if (percentage === 100) {
+          feedbackMessage = `Excellent work! You mastered all core concepts in ${currentCourse.title}.`;
+        } else if (percentage >= 67) {
+          feedbackMessage = `Well done! You have a solid grasp of ${currentCourse.title} fundamentals.`;
+        }
+
+        if (quizProgressBadgeEl) quizProgressBadgeEl.textContent = 'Quiz Completed';
+        if (quizScoreHeadlineEl) quizScoreHeadlineEl.textContent = `Your Score: ${score} out of ${total}`;
+        if (quizScoreFeedbackEl) quizScoreFeedbackEl.textContent = feedbackMessage;
+        if (quizPercentageBadgeEl) quizPercentageBadgeEl.textContent = `${percentage}%`;
+
+        if (quizQuestionViewEl) quizQuestionViewEl.style.display = 'none';
+        if (quizResultsViewEl) quizResultsViewEl.classList.add('is-visible');
+      };
+
+      const initCourseQuiz = (course) => {
+        const total = (course.quiz || []).length;
+        currentQuestionIndex = 0;
+        selectedAnswers = new Array(total).fill(null);
+        isQuizSubmitted = false;
+
+        if (quizCourseLabelEl) quizCourseLabelEl.textContent = course.title;
+        if (quizQuestionViewEl) quizQuestionViewEl.style.display = 'block';
+        if (quizResultsViewEl) quizResultsViewEl.classList.remove('is-visible');
+
+        renderQuizQuestion();
+      };
+
+      if (quizPrevBtn) {
+        quizPrevBtn.addEventListener('click', () => {
+          if (currentQuestionIndex > 0) {
+            currentQuestionIndex -= 1;
+            renderQuizQuestion();
+          }
+        });
+      }
+
+      if (quizNextBtn) {
+        quizNextBtn.addEventListener('click', () => {
+          const questions = currentCourse.quiz || [];
+          if (selectedAnswers[currentQuestionIndex] === null) {
+            if (quizValidationMsgEl) quizValidationMsgEl.classList.add('is-visible');
+            return;
+          }
+
+          if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex += 1;
+            renderQuizQuestion();
+          } else {
+            isQuizSubmitted = true;
+            renderQuizResults();
+          }
+        });
+      }
+
+      if (quizRetakeBtn) {
+        quizRetakeBtn.addEventListener('click', () => {
+          initCourseQuiz(currentCourse);
+        });
+      }
+
+      const resolveCourseSlug = (rawParam) => {
+        if (!rawParam) return 'web-development';
+        const normalized = rawParam.trim().toLowerCase().replace(/\s+/g, '-');
+        if (COURSES_DATA[normalized]) return normalized;
+        if (normalized.includes('graphic')) return 'graphic-design';
+        if (normalized.includes('marketing') || normalized.includes('digital')) return 'digital-marketing';
+        return 'web-development';
+      };
+
+      const updateEnrollmentUI = (course) => {
+        const store = loadProgressStore();
+        if (store.enrolled.includes(course.slug)) {
+          enrolledCourses.add(course.slug);
+        } else {
+          enrolledCourses.delete(course.slug);
+        }
+        const isEnrolled = enrolledCourses.has(course.slug);
+        if (enrollNowBtn) {
+          enrollNowBtn.textContent = isEnrolled ? 'Enrolled ✓' : 'Enroll Now';
+          enrollNowBtn.classList.toggle('is-enrolled', isEnrolled);
+        }
+        if (enrollBanner) {
+          if (isEnrolled) {
+            enrollBanner.innerHTML = `You are enrolled in ${course.title} (${course.duration} • ${course.level}). <a href="my-progress.html" style="color:#065F46;text-decoration:underline;font-weight:600;">View My Progress &rarr;</a>`;
+            enrollBanner.classList.add('is-visible');
+          } else {
+            enrollBanner.classList.remove('is-visible');
+          }
+        }
+      };
+
+      const renderCourse = (slug, updateHistory = false) => {
+        const course = COURSES_DATA[slug] || COURSES_DATA['web-development'];
+        currentCourse = course;
+
+        document.title = `EduConnect — ${course.title}`;
+        courseTitleEl.textContent = course.title;
+        courseSubtitleEl.textContent = course.subtitle;
+        courseImageEl.src = course.image;
+        courseImageEl.alt = `${course.title} course`;
+        courseLevelEl.textContent = course.level;
+        courseDurationEl.textContent = course.duration;
+        courseCategoryEl.textContent = course.category;
+        courseInstructorEl.textContent = course.instructor;
+
+        courseDescriptionEl.innerHTML = '';
+        course.description.forEach((paragraph) => {
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          courseDescriptionEl.appendChild(p);
+        });
+
+        learningObjectivesEl.innerHTML = '';
+        course.objectives.forEach((objective) => {
+          const li = document.createElement('li');
+          li.textContent = objective;
+          learningObjectivesEl.appendChild(li);
+        });
+
+        switcherPills.forEach((pill) => {
+          const isMatch = pill.getAttribute('data-course-slug') === course.slug;
+          pill.classList.toggle('active', isMatch);
+          pill.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        renderLearningMaterials(course);
+        initCourseQuiz(course);
+        updateEnrollmentUI(course);
+
+        if (updateHistory && window.location.protocol !== 'blob:') {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('course', course.slug);
+            window.history.replaceState({}, '', url);
+          } catch (err) {
+            // Safely ignore history updates in restricted preview sandboxes
+          }
+        }
+      };
+
+      // Initialize from URL query parameter (?course=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialSlug = resolveCourseSlug(urlParams.get('course'));
+      renderCourse(initialSlug, false);
+
+      // Quick Course Switcher Listeners
+      switcherPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const targetSlug = pill.getAttribute('data-course-slug');
+          renderCourse(targetSlug, true);
+        });
+      });
+
+      // Enroll Now Interactive Confirmation
+      if (enrollNowBtn && enrollModal && closeEnrollModalBtn) {
+        enrollNowBtn.addEventListener('click', () => {
+          enrolledCourses.add(currentCourse.slug);
+          const store = loadProgressStore();
+          if (!store.enrolled.includes(currentCourse.slug)) {
+            store.enrolled.push(currentCourse.slug);
+            saveProgressStore(store);
+          }
+          updateEnrollmentUI(currentCourse);
+          enrollModalTitle.textContent = 'Enrollment Confirmed!';
+          enrollModalText.textContent =
+            `You have successfully enrolled in ${currentCourse.title} (${currentCourse.category} • ${currentCourse.level}) with instructor ${currentCourse.instructor}.`;
+          enrollModal.classList.add('is-open');
+          closeEnrollModalBtn.focus();
+        });
+
+        const closeEnrollModal = () => {
+          enrollModal.classList.remove('is-open');
+        };
+
+        closeEnrollModalBtn.addEventListener('click', closeEnrollModal);
+        enrollModal.addEventListener('click', (event) => {
+          if (event.target === enrollModal) closeEnrollModal();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && enrollModal.classList.contains('is-open')) {
+            closeEnrollModal();
+          }
+        });
+      }
+
+      // 5. EduConnect Learning Assistant (Simulated Keyword & Intent Logic)
+      const chatLauncher = document.getElementById('eduChatLauncher');
+      const chatWindow = document.getElementById('eduChatWindow');
+      const chatClose = document.getElementById('eduChatClose');
+      const chatForm = document.getElementById('eduChatForm');
+      const chatInput = document.getElementById('eduChatInput');
+      const chatMessages = document.getElementById('eduChatMessages');
+
+      if (chatLauncher && chatWindow && chatClose && chatForm && chatInput && chatMessages) {
+        const getAssistantReply = (rawQuery) => {
+          const q = rawQuery.toLowerCase();
+
+          if (/(hi|hello|hey|good morning|good afternoon|greetings)\b/.test(q)) {
+            return `Hello! Welcome to EduConnect. You are viewing <strong>${currentCourse.title}</strong>. Ask me about our courses, how to enroll, or how to navigate the site.`;
+          }
+          if (q.includes('web development') || q.includes('html') || q.includes('css') || q.includes('javascript') || q.includes('coding')) {
+            return '<strong>Web Development</strong> (Technology • Beginner Level • 6 Weeks, taught by John Smith) teaches HTML structures, CSS page design, and interactive JavaScript.';
+          }
+          if (q.includes('graphic design') || q.includes('creative') || q.includes('design')) {
+            return '<strong>Graphic Design</strong> (Creative Design • Beginner Level • 5 Weeks, taught by Sarah Jenkins) covers typography hierarchy, color harmony, and digital brand graphics.';
+          }
+          if (q.includes('digital marketing') || q.includes('marketing') || q.includes('business') || q.includes('seo')) {
+            return '<strong>Digital Marketing</strong> (Business • Beginner Level • 4 Weeks, taught by David Chen) covers audience targeting, search/social campaigns, and conversion analytics.';
+          }
+          if (q.includes('which course') || q.includes('choose') || q.includes('recommend') || q.includes('interest')) {
+            return 'Here is a quick guide to choosing:<br>• Love building websites &amp; coding? Pick <strong>Web Development</strong> (Technology).<br>• Enjoy visual art &amp; branding? Pick <strong>Graphic Design</strong> (Creative Design).<br>• Interested in online promotion &amp; growth? Pick <strong>Digital Marketing</strong> (Business).';
+          }
+          if (q.includes('available') || q.includes('all courses') || q.includes('what courses') || q.includes('list')) {
+            return 'We currently offer three Beginner-level courses:<br>1. <strong>Web Development</strong> (Technology)<br>2. <strong>Graphic Design</strong> (Creative Design)<br>3. <strong>Digital Marketing</strong> (Business)<br>Use the selector pills at the top of this page or visit <a href="courses.html">Courses &rarr;</a>';
+          }
+          if (q.includes('beginner') || q.includes('level') || q.includes('experience')) {
+            return 'All three EduConnect courses are <strong>Beginner Level</strong> with no prior experience required—ideal for students starting from scratch.';
+          }
+          if (q.includes('search') || q.includes('filter') || q.includes('category') || q.includes('categories')) {
+            return 'On the <a href="courses.html">Courses Page</a>, type keywords into the <strong>"Search for courses..."</strong> bar or click the category pills (<strong>All Courses</strong>, <strong>Technology</strong>, <strong>Business</strong>, <strong>Creative Design</strong>) to filter results instantly.';
+          }
+          if (q.includes('enroll') || q.includes('join course') || q.includes('start learning')) {
+            return `You are right on the Course Details Page! Click the blue <strong>Enroll Now</strong> button next to the ${currentCourse.title} details to confirm your enrollment.`;
+          }
+          if (q.includes('material') || q.includes('download') || q.includes('notes') || q.includes('pdf') || q.includes('txt')) {
+            return `Scroll down to the <strong>Learning Materials</strong> section on this page to download sample <strong>PDF</strong> and <strong>TXT</strong> study notes for <strong>${currentCourse.title}</strong>.`;
+          }
+          if (q.includes('quiz') || q.includes('test') || q.includes('question') || q.includes('score')) {
+            return `Scroll down below Learning Materials to take the 3-question <strong>Online Quiz</strong> for <strong>${currentCourse.title}</strong>, see your score and percentage, and review correct/incorrect answers.`;
+          }
+          if (q.includes('register') || q.includes('sign up') || q.includes('create account') || q.includes('login') || q.includes('account')) {
+            return 'Use the top navigation bar to visit <a href="register.html">Register</a> (Full Name, Email, Password, Confirm Password) or <a href="login.html">Login</a>. Note: authentication is simulated on the front end for this prototype.';
+          }
+          return 'I can help you explore <strong>Web Development</strong>, <strong>Graphic Design</strong>, and <strong>Digital Marketing</strong>, recommend a course, explain search/category filters, or guide you through <strong>Register</strong>, <strong>Login</strong>, and <strong>Enroll Now</strong>. Try one of the suggested questions below!';
+        };
+
+        const appendChatMessage = (content, sender) => {
+          const bubble = document.createElement('div');
+          bubble.className = `edu-msg edu-msg--${sender}`;
+          if (sender === 'user') {
+            bubble.textContent = content;
+          } else {
+            bubble.innerHTML = content;
+          }
+          chatMessages.appendChild(bubble);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const handleUserPrompt = (text) => {
+          const trimmed = text.trim();
+          if (!trimmed) return;
+          appendChatMessage(trimmed, 'user');
+          const reply = getAssistantReply(trimmed);
+          window.setTimeout(() => appendChatMessage(reply, 'bot'), 180);
+        };
+
+        const toggleChat = (forceOpen) => {
+          const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !chatWindow.classList.contains('is-open');
+          chatWindow.classList.toggle('is-open', shouldOpen);
+          chatLauncher.setAttribute('aria-expanded', String(shouldOpen));
+          if (shouldOpen) chatInput.focus();
+        };
+
+        chatLauncher.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          toggleChat();
+        });
+
+        chatClose.addEventListener('click', (event) => {
+          event.preventDefault();
+          toggleChat(false);
+        });
+
+        chatForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          handleUserPrompt(chatInput.value);
+          chatInput.value = '';
+        });
+
+        document.querySelectorAll('.edu-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const question = chip.getAttribute('data-question') || chip.textContent;
+            handleUserPrompt(question);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

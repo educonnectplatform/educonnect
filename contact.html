@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConnect — Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       EDUCONNECT DESIGN SYSTEM TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --color-primary: #3B82F6;
+      --color-primary-hover: #2563EB;
+      --color-navy: #1E3A5F;
+      --color-text-dark: #1E293B;
+      --color-text-body: #475569;
+      --color-text-muted: #64748B;
+      --color-bg-page: #FFFFFF;
+      --color-bg-subtle: #F8FAFC;
+      --color-bg-card: #F3F6FA;
+      --color-bg-feature: #E6EEF8;
+      --color-light-blue: #DCEBFA;
+      --color-border: #CBD5E1;
+      --color-border-light: #E2E8F0;
+      --color-error: #DC2626;
+      --color-error-bg: #FEF2F2;
+      --color-success: #047857;
+      --color-success-bg: #ECFDF5;
+      --radius-btn: 6px;
+      --radius-card: 16px;
+      --container-max: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--color-bg-page);
+      color: var(--color-text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    a,
+    a:visited,
+    a:hover,
+    a:focus {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       1. HEADER & DESKTOP NAVIGATION BAR (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .navbar {
+      background-color: var(--color-bg-page);
+      border-bottom: 1.5px solid var(--color-primary);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+      position: relative;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--color-navy);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-navy);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-link.active {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-subtle);
+      border: 1.5px solid var(--color-navy);
+      border-radius: var(--radius-btn);
+      color: var(--color-navy);
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      z-index: 45;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-menu-btn:hover,
+    .mobile-menu-btn:focus-visible {
+      background-color: var(--color-light-blue);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      outline: none;
+    }
+
+    /* =====================================================================
+       2. CONTACT SECTION & FORM CARD
+       ===================================================================== */
+    .contact-section {
+      padding: 48px 0 64px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 40px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      background-color: var(--color-light-blue);
+      color: var(--color-navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--color-navy);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+      font-size: 0.92rem;
+      color: var(--color-text-body);
+      margin-bottom: 24px;
+    }
+
+    .contact-info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-info-card {
+      background-color: var(--color-bg-feature);
+      border: 1px solid #C9DCF4;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .contact-info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 2px;
+    }
+
+    .contact-info-text {
+      font-size: 0.84rem;
+      color: var(--color-text-body);
+    }
+
+    .contact-form-card {
+      background-color: var(--color-bg-card);
+      border: 1px solid #D8E1EC;
+      border-radius: var(--radius-card);
+      padding: 34px 32px 30px;
+      box-shadow: 0 8px 24px rgba(30, 58, 95, 0.04);
+    }
+
+    .form-card-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+    }
+
+    .form-card-sub {
+      font-size: 0.83rem;
+      color: var(--color-text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8375rem;
+      font-weight: 500;
+      color: var(--color-text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      color: var(--color-text-dark);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input {
+      height: 44px;
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+    }
+
+    .form-input.is-invalid,
+    .form-textarea.is-invalid {
+      border-color: var(--color-error);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.78rem;
+      color: var(--color-error);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 0.825rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .form-feedback.is-error {
+      display: block;
+      background-color: var(--color-error-bg);
+      border: 1px solid #FECACA;
+      color: var(--color-error);
+    }
+
+    .form-feedback.is-success {
+      display: block;
+      background-color: var(--color-success-bg);
+      border: 1px solid #A7F3D0;
+      color: var(--color-success);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.925rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: var(--radius-btn);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .prototype-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #DCE4EE;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+
+    /* =====================================================================
+       3. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 40px 24px 30px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: #E2E8F0;
+      margin-bottom: 22px;
+    }
+
+    .footer-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      max-width: var(--container-max);
+      margin: 0 auto 24px;
+    }
+
+    .footer-columns {
+      display: flex;
+      justify-content: center;
+      gap: 72px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .footer-col-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.8125rem;
+      color: #E2E8F0;
+      line-height: 1.9;
+    }
+
+    .footer-list a {
+      color: #E2E8F0;
+    }
+
+    .footer-list a:hover {
+      text-decoration: underline;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: #CBD5E1;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-page);
+        border-top: 1px solid var(--color-border-light);
+        border-bottom: 1.5px solid var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 24px 18px;
+        gap: 4px;
+        z-index: 50;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 4px;
+        border-bottom: 1px solid #F1F5F9;
+      }
+
+      .nav-links .nav-link:last-child {
+        border-bottom: none;
+      }
+
+      .contact-form-card {
+        padding: 26px 20px 24px;
+      }
+    }
+
+    /* =====================================================================
+       4. EDUCONNECT LEARNING ASSISTANT (SIMULATED CHATBOT WIDGET)
+       ===================================================================== */
+    .edu-chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 10px 26px rgba(30, 58, 95, 0.24);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .edu-chat-launcher:hover {
+      background-color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .edu-chat-window {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 60;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      height: 500px;
+      max-height: calc(100vh - 110px);
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border-light);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .edu-chat-window.is-open {
+      display: flex;
+    }
+
+    .edu-chat-header {
+      background-color: var(--color-navy);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    .edu-chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .edu-chat-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .edu-chat-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .edu-chat-status {
+      font-size: 0.72rem;
+      color: var(--color-light-blue);
+    }
+
+    .edu-chat-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .edu-chat-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .edu-chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      background-color: var(--color-bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .edu-msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.825rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .edu-msg--bot {
+      align-self: flex-start;
+      background-color: #FFFFFF;
+      color: var(--color-text-dark);
+      border: 1px solid var(--color-border-light);
+      border-bottom-left-radius: 4px;
+    }
+
+    .edu-msg--bot a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .edu-msg--user {
+      align-self: flex-end;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .edu-chat-suggestions {
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .edu-chip {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--color-navy);
+      background-color: var(--color-light-blue);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .edu-chip:hover {
+      border-color: var(--color-primary);
+      background-color: #C8E0F8;
+    }
+
+    .edu-chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .edu-chat-input {
+      flex: 1;
+      height: 38px;
+      padding: 8px 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--color-text-dark);
+      background-color: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .edu-chat-input:focus {
+      border-color: var(--color-primary);
+      background-color: #FFFFFF;
+    }
+
+    .edu-chat-send {
+      height: 38px;
+      padding: 0 14px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .edu-chat-send:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    @media (max-width: 480px) {
+      .edu-chat-launcher {
+        right: 16px;
+        bottom: 16px;
+        padding: 10px 14px;
+        font-size: 0.8125rem;
+      }
+
+      .edu-chat-window {
+        right: 16px;
+        bottom: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION BAR (CONTACT ACTIVE)
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="EduConnect Home">
+        <svg width="34" height="28" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+          <path d="M18 2L4 8.5L18 15L32 8.5L18 2Z" fill="#1E3A5F" />
+          <path d="M10 11.5V15.5C10 17.5 13.6 19 18 19C22.4 19 26 17.5 26 15.5V11.5L18 15.2L10 11.5Z" fill="#3B82F6" />
+          <path d="M30 9.5V16" stroke="#1E3A5F" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M5 20.5C9.5 19.2 14.5 20.2 18 22.8C21.5 20.2 26.5 19.2 31 20.5V26.5C26.5 25.2 21.5 26.2 18 28.5C14.5 26.2 9.5 25.2 5 26.5V20.5Z" fill="#3B82F6" />
+          <path d="M7 21.8C10.5 20.9 14.5 21.7 18 24C21.5 21.7 25.5 20.9 29 21.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">EduConnect</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <svg id="hamburgerIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg id="hamburgerIconClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display: none;">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="my-progress.html" class="nav-link">My Progress</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         2. CONTACT US SECTION & INTERACTIVE INQUIRY FORM
+         ===================================================================== -->
+    <section class="contact-section" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Column: Student Support Information -->
+          <div>
+            <span class="eyebrow-pill">Get in Touch</span>
+            <h1 id="contactHeading" class="page-title">Contact EduConnect</h1>
+            <p class="page-subtitle">
+              Have questions about our beginner courses, study materials, or learning progress dashboard? Send us a message and our student support team will be glad to guide you.
+            </p>
+
+            <div class="contact-info-stack">
+              <div class="contact-info-card">
+                <div class="contact-info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-info-title">Student Support Email</div>
+                  <div class="contact-info-text">support@educonnect.edu (Prototype Demo)</div>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-info-title">Support Hours</div>
+                  <div class="contact-info-text">Monday – Friday, 9:00 AM – 5:00 PM</div>
+                </div>
+              </div>
+
+              <div class="contact-info-card">
+                <div class="contact-info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-info-title">Instant Course Help</div>
+                  <div class="contact-info-text">Need immediate answers? Click <strong>Ask Assistant</strong> at the bottom-right corner anytime.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form Card -->
+          <div class="contact-form-card">
+            <h2 class="form-card-heading">Send Us a Message</h2>
+            <p class="form-card-sub">Fill out all fields below to submit your inquiry.</p>
+
+            <div id="contactFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <form id="contactForm" novalidate>
+              <!-- Name -->
+              <div class="form-group">
+                <label for="contactName" class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                />
+                <p id="contactNameError" class="field-error"></p>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  class="form-input"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  required
+                />
+                <p id="contactEmailError" class="field-error"></p>
+              </div>
+
+              <!-- Subject -->
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="contactSubject"
+                  name="subject"
+                  class="form-input"
+                  placeholder="Enter message subject"
+                  required
+                />
+                <p id="contactSubjectError" class="field-error"></p>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">Message</label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="form-textarea"
+                  placeholder="Write your question or feedback here..."
+                  required
+                ></textarea>
+                <p id="contactMessageError" class="field-error"></p>
+              </div>
+
+              <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+
+            <p class="prototype-note">
+              Prototype Notice: This is a front-end university prototype and does not send real emails.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       3. FULL-WIDTH DARK NAVY FOOTER (CONSISTENT WITH EDUCONNECT)
+       ===================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-brand">EduConnect</div>
+    <p class="footer-tagline">Learn Without Limits. Discover Your Potential.</p>
+    <hr class="footer-divider" />
+
+    <div class="footer-columns">
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-list">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#footer">Privacy Policy</a></li>
+          <li><a href="#footer">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-copy">&copy; 2026 EduConnect. All Rights Reserved.</p>
+  </footer>
+
+  <!-- =====================================================================
+       4. EDUCONNECT LEARNING ASSISTANT WIDGET (RULE-BASED PROTOTYPE)
+       ===================================================================== -->
+  <button
+    type="button"
+    id="eduChatLauncher"
+    class="edu-chat-launcher"
+    aria-label="Open EduConnect Learning Assistant"
+    aria-expanded="false"
+    aria-controls="eduChatWindow"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span>Ask Assistant</span>
+  </button>
+
+  <section id="eduChatWindow" class="edu-chat-window" role="dialog" aria-label="EduConnect Learning Assistant">
+    <div class="edu-chat-header">
+      <div class="edu-chat-header-info">
+        <div class="edu-chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z" />
+            <circle cx="9" cy="13" r="1" />
+            <circle cx="15" cy="13" r="1" />
+          </svg>
+        </div>
+        <div>
+          <div class="edu-chat-title">EduConnect Learning Assistant</div>
+          <div class="edu-chat-status">Simulated Course &amp; Site Guide</div>
+        </div>
+      </div>
+      <button type="button" id="eduChatClose" class="edu-chat-close" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="eduChatMessages" class="edu-chat-messages" aria-live="polite">
+      <div class="edu-msg edu-msg--bot">
+        Hi! I'm your EduConnect Learning Assistant. How can I help you today?
+      </div>
+    </div>
+
+    <div class="edu-chat-suggestions" aria-label="Suggested questions">
+      <button type="button" class="edu-chip" data-question="What courses are available?">What courses are available?</button>
+      <button type="button" class="edu-chip" data-question="Which course should I choose?">Which course should I choose?</button>
+      <button type="button" class="edu-chip" data-question="Tell me about Web Development.">Tell me about Web Development.</button>
+      <button type="button" class="edu-chip" data-question="How do I enroll?">How do I enroll?</button>
+    </div>
+
+    <form id="eduChatForm" class="edu-chat-form" autocomplete="off">
+      <input
+        type="text"
+        id="eduChatInput"
+        class="edu-chat-input"
+        placeholder="Ask about courses, filters, login..."
+        aria-label="Type your message"
+      />
+      <button type="submit" class="edu-chat-send">Send</button>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const primaryNav = document.getElementById('primaryNav');
+      const iconOpen = document.getElementById('hamburgerIconOpen');
+      const iconClose = document.getElementById('hamburgerIconClose');
+
+      if (menuBtn && primaryNav) {
+        const setMobileMenuState = (isOpen) => {
+          primaryNav.classList.toggle('is-open', isOpen);
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+          if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+        };
+
+        menuBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const willOpen = !primaryNav.classList.contains('is-open');
+          setMobileMenuState(willOpen);
+        });
+
+        primaryNav.querySelectorAll('.nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            setMobileMenuState(false);
+          });
+        });
+
+        document.addEventListener('click', (event) => {
+          if (
+            primaryNav.classList.contains('is-open') &&
+            !primaryNav.contains(event.target) &&
+            !menuBtn.contains(event.target)
+          ) {
+            setMobileMenuState(false);
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+            menuBtn.focus();
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768 && primaryNav.classList.contains('is-open')) {
+            setMobileMenuState(false);
+          }
+        });
+      }
+
+      // 2. Contact Form JavaScript Validation
+      const contactForm = document.getElementById('contactForm');
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      const subjectInput = document.getElementById('contactSubject');
+      const messageInput = document.getElementById('contactMessage');
+
+      const nameError = document.getElementById('contactNameError');
+      const emailError = document.getElementById('contactEmailError');
+      const subjectError = document.getElementById('contactSubjectError');
+      const messageError = document.getElementById('contactMessageError');
+      const feedbackEl = document.getElementById('contactFeedback');
+
+      const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      const clearFieldState = (input, errorEl) => {
+        if (input) input.classList.remove('is-invalid');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible');
+        }
+      };
+
+      const setFieldError = (input, errorEl, message) => {
+        if (input) input.classList.add('is-invalid');
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.add('is-visible');
+        }
+      };
+
+      if (nameInput) nameInput.addEventListener('input', () => clearFieldState(nameInput, nameError));
+      if (emailInput) emailInput.addEventListener('input', () => clearFieldState(emailInput, emailError));
+      if (subjectInput) subjectInput.addEventListener('input', () => clearFieldState(subjectInput, subjectError));
+      if (messageInput) messageInput.addEventListener('input', () => clearFieldState(messageInput, messageError));
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          clearFieldState(nameInput, nameError);
+          clearFieldState(emailInput, emailError);
+          clearFieldState(subjectInput, subjectError);
+          clearFieldState(messageInput, messageError);
+          feedbackEl.className = 'form-feedback';
+          feedbackEl.textContent = '';
+
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const subjectVal = subjectInput.value.trim();
+          const messageVal = messageInput.value.trim();
+          let isValid = true;
+
+          if (!nameVal) {
+            setFieldError(nameInput, nameError, 'Please enter your name.');
+            isValid = false;
+          }
+
+          if (!emailVal) {
+            setFieldError(emailInput, emailError, 'Please enter your email address.');
+            isValid = false;
+          } else if (!isValidEmail(emailVal)) {
+            setFieldError(emailInput, emailError, 'Please enter a valid email address (e.g., student@educonnect.com).');
+            isValid = false;
+          }
+
+          if (!subjectVal) {
+            setFieldError(subjectInput, subjectError, 'Please enter a subject for your inquiry.');
+            isValid = false;
+          }
+
+          if (!messageVal) {
+            setFieldError(messageInput, messageError, 'Please write a message before submitting.');
+            isValid = false;
+          } else if (messageVal.length < 10) {
+            setFieldError(messageInput, messageError, 'Please provide at least 10 characters in your message.');
+            isValid = false;
+          }
+
+          if (!isValid) {
+            feedbackEl.className = 'form-feedback is-error';
+            feedbackEl.textContent = 'Please complete all highlighted fields correctly before sending.';
+            return;
+          }
+
+          feedbackEl.className = 'form-feedback is-success';
+          feedbackEl.innerHTML =
+            `<strong>Message Received!</strong> Thank you, ${nameVal} (${emailVal}), for contacting us regarding "<em>${subjectVal}</em>". Please note that this is a front-end prototype and no real email was sent.`;
+          contactForm.reset();
+        });
+      }
+
+      // 3. EduConnect Learning Assistant (Simulated Keyword & Intent Logic)
+      const chatLauncher = document.getElementById('eduChatLauncher');
+      const chatWindow = document.getElementById('eduChatWindow');
+      const chatClose = document.getElementById('eduChatClose');
+      const chatForm = document.getElementById('eduChatForm');
+      const chatInput = document.getElementById('eduChatInput');
+      const chatMessages = document.getElementById('eduChatMessages');
+
+      if (chatLauncher && chatWindow && chatClose && chatForm && chatInput && chatMessages) {
+        const getAssistantReply = (rawQuery) => {
+          const q = rawQuery.toLowerCase();
+
+          if (/(hi|hello|hey|good morning|good afternoon|greetings)\b/.test(q)) {
+            return 'Hello! Welcome to EduConnect. You are on the <strong>Contact</strong> page. Ask me about our courses, mission, or how to enroll!';
+          }
+          if (q.includes('web development') || q.includes('html') || q.includes('css') || q.includes('javascript') || q.includes('coding')) {
+            return '<strong>Web Development</strong> (Technology • Beginner Level • 6 Weeks, taught by John Smith) teaches HTML structures, CSS page design, and interactive JavaScript. <a href="course-details.html?course=web-development">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('graphic design') || q.includes('creative') || q.includes('design')) {
+            return '<strong>Graphic Design</strong> (Creative Design • Beginner Level • 5 Weeks, taught by Sarah Jenkins) covers typography hierarchy, color harmony, and digital brand graphics. <a href="course-details.html?course=graphic-design">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('digital marketing') || q.includes('marketing') || q.includes('business') || q.includes('seo')) {
+            return '<strong>Digital Marketing</strong> (Business • Beginner Level • 4 Weeks, taught by David Chen) covers audience targeting, search/social campaigns, and conversion analytics. <a href="course-details.html?course=digital-marketing">Open Course Details &rarr;</a>';
+          }
+          if (q.includes('which course') || q.includes('choose') || q.includes('recommend') || q.includes('interest')) {
+            return 'Here is a quick guide to choosing:<br>• Love building websites &amp; coding? Pick <strong>Web Development</strong> (Technology).<br>• Enjoy visual art &amp; branding? Pick <strong>Graphic Design</strong> (Creative Design).<br>• Interested in online promotion &amp; growth? Pick <strong>Digital Marketing</strong> (Business).';
+          }
+          if (q.includes('available') || q.includes('all courses') || q.includes('what courses') || q.includes('list')) {
+            return 'We currently offer three Beginner-level courses:<br>1. <strong>Web Development</strong> (Technology)<br>2. <strong>Graphic Design</strong> (Creative Design)<br>3. <strong>Digital Marketing</strong> (Business)<br>Browse them all on the <a href="courses.html">Courses Page &rarr;</a>';
+          }
+          if (q.includes('beginner') || q.includes('level') || q.includes('experience')) {
+            return 'All three EduConnect courses are <strong>Beginner Level</strong> with no prior experience required—ideal for students starting from scratch.';
+          }
+          if (q.includes('search') || q.includes('filter') || q.includes('category') || q.includes('categories')) {
+            return 'On the <a href="courses.html">Courses Page</a>, type keywords into the <strong>"Search for courses..."</strong> bar or click the category pills (<strong>All Courses</strong>, <strong>Technology</strong>, <strong>Business</strong>, <strong>Creative Design</strong>) to filter results instantly.';
+          }
+          if (q.includes('enroll') || q.includes('join course') || q.includes('start learning')) {
+            return 'To enroll: click <strong>View Course</strong> on any course card to open its <a href="course-details.html">Course Details Page</a>, review the syllabus and objectives, and click the blue <strong>Enroll Now</strong> button.';
+          }
+          if (q.includes('about') || q.includes('mission') || q.includes('vision')) {
+            return 'Learn more about EduConnect’s purpose, mission, and vision on our <a href="about.html">About Us Page &rarr;</a>';
+          }
+          if (q.includes('register') || q.includes('sign up') || q.includes('create account') || q.includes('login') || q.includes('account')) {
+            return 'Use the top navigation bar to visit <a href="register.html">Register</a> or <a href="login.html">Login</a>. Note: authentication is simulated on the front end for this prototype.';
+          }
+          return 'I can help you explore <strong>Web Development</strong>, <strong>Graphic Design</strong>, and <strong>Digital Marketing</strong>, recommend a course, explain search/category filters, or guide you to <a href="about.html">About Us</a>. Try one of the suggested questions below!';
+        };
+
+        const appendChatMessage = (content, sender) => {
+          const bubble = document.createElement('div');
+          bubble.className = `edu-msg edu-msg--${sender}`;
+          if (sender === 'user') {
+            bubble.textContent = content;
+          } else {
+            bubble.innerHTML = content;
+          }
+          chatMessages.appendChild(bubble);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const handleUserPrompt = (text) => {
+          const trimmed = text.trim();
+          if (!trimmed) return;
+          appendChatMessage(trimmed, 'user');
+          const reply = getAssistantReply(trimmed);
+          window.setTimeout(() => appendChatMessage(reply, 'bot'), 180);
+        };
+
+        const toggleChat = (forceOpen) => {
+          const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !chatWindow.classList.contains('is-open');
+          chatWindow.classList.toggle('is-open', shouldOpen);
+          chatLauncher.setAttribute('aria-expanded', String(shouldOpen));
+          if (shouldOpen) chatInput.focus();
+        };
+
+        chatLauncher.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          toggleChat();
+        });
+
+        chatClose.addEventListener('click', (event) => {
+          event.preventDefault();
+          toggleChat(false);
+        });
+
+        chatForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          handleUserPrompt(chatInput.value);
+          chatInput.value = '';
+        });
+
+        document.querySelectorAll('.edu-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const question = chip.getAttribute('data-question') || chip.textContent;
+            handleUserPrompt(question);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
